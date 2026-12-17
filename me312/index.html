@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Qiu — Manufacturing Portfolio · ME312</title>
+<style>
+  :root {
+    --blue: #006AA7;
+    --blue-dark: #004B78;
+    --yellow: #FECC00;
+    --ink: #0B1B2B;       /* near-black text, strong contrast */
+    --paper: #FFFFFF;
+    --tint: #F2F7FB;      /* very light blue panel */
+    --max: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* one typeface */
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    font-size: 18px;
+  }
+  img, video { display: block; max-width: 100%; }
+  a { color: var(--blue); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--blue);
+    border-bottom: 6px solid var(--yellow);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+  nav ul { list-style: none; display: flex; gap: 26px; }
+  nav ul a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
+  nav ul a:hover { color: var(--yellow); }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--blue); color: #fff; position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  .hero-text { padding: 8px 0; position: relative; z-index: 1; }
+  .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+  .hero h1 { font-size: 52px; line-height: 1.05; margin: 14px 0 18px; font-weight: 800; }
+  .hero p.lede { font-size: 20px; max-width: 30ch; }
+  .hero .card { background: #fff; border-radius: 4px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.25); position: relative; z-index: 1; }
+  .hero .card img { cursor: zoom-in; }
+  .hero .card figcaption { color: var(--ink); font-size: 15px; padding: 10px 4px 0; border-top: 3px solid var(--yellow); margin-top: 10px; }
+  .stats { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 30px; color: var(--yellow); line-height: 1; }
+  .stat span { font-size: 14px; }
+
+  /* ---------- Index ---------- */
+  .index { padding: 56px 0 24px; }
+  .index h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+  .index-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 18px; }
+  .tile { display: block; text-decoration: none; color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; transition: transform .15s, border-color .15s; background: #fff; }
+  .tile:hover { transform: translateY(-3px); border-color: var(--blue); }
+  .tile .thumb { aspect-ratio: 4/3; background: var(--tint); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .tile .thumb img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+  .tile .thumb img.cover { object-fit: cover; padding: 0; }
+  .tile .meta { padding: 12px 14px 14px; border-top: 4px solid var(--yellow); }
+  .tile .num { font-size: 13px; font-weight: 800; color: var(--blue); }
+  .tile h3 { font-size: 18px; line-height: 1.2; margin-top: 2px; }
+  .tile p { font-size: 14px; margin-top: 4px; }
+
+  /* ---------- Projects ---------- */
+  section.project { padding: 72px 0; border-top: 1px solid #D5E2EC; }
+  section.project.alt { background: var(--tint); }
+  .p-head { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; margin-bottom: 30px; }
+  .p-num { background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 26px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+  .p-head h2 { font-size: 38px; line-height: 1.1; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); padding: 3px 10px; border-radius: 3px; }
+  .purpose { font-size: 22px; line-height: 1.4; border-left: 6px solid var(--blue); padding: 6px 0 6px 18px; margin: 0 0 36px; max-width: 60ch; }
+  .purpose b { color: var(--blue-dark); }
+  .role { font-size: 15px; font-weight: 700; margin-top: 10px; }
+
+  h3.sub { font-size: 24px; margin: 48px 0 18px; display: flex; align-items: center; gap: 12px; }
+  h3.sub::before { content: ""; width: 26px; height: 6px; background: var(--yellow); display: inline-block; }
+
+  /* figure + caption side by side */
+  .fig { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; align-items: center; margin: 20px 0; }
+  .fig.rev { grid-template-columns: 1fr 1.6fr; }
+  .fig.rev .media { order: 2; }
+  .fig.big { grid-template-columns: 2fr 1fr; }
+  .media { position: relative; background: #fff; border: 1px solid #D5E2EC; border-radius: 4px; padding: 14px; }
+  .media img, .media video { width: 100%; height: auto; cursor: zoom-in; border-radius: 2px; }
+  .media video { cursor: auto; }
+  .cap { font-size: 17px; }
+  .cap p + p { margin-top: 12px; }
+  .cap strong { color: var(--blue-dark); }
+
+  /* numbered pointer markers on images */
+  .pin {
+    position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    background: var(--yellow); color: var(--ink); border: 3px solid var(--ink);
+    border-radius: 50%; font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 4px rgba(254,204,0,.35);
+    pointer-events: none;
+  }
+  .k { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); font-size: 12px; font-weight: 800; align-items: center; justify-content: center; margin-right: 6px; vertical-align: 2px; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pair figure, .trio figure { display: flex; flex-direction: column; }
+  .pair figcaption, .trio figcaption { font-size: 16px; margin-top: 10px; }
+
+  /* decision call-outs */
+  .decisions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px; }
+  .decision { background: #fff; border: 2px solid var(--ink); border-top: 8px solid var(--yellow); border-radius: 4px; padding: 18px; }
+  .decision h4 { font-size: 17px; margin-bottom: 6px; }
+  .decision p { font-size: 16px; }
+
+  /* numbers */
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; margin: 20px 0; background: #fff; }
+  .numbers div { padding: 18px; border-right: 2px solid var(--ink); }
+  .numbers div:last-child { border-right: 0; }
+  .numbers b { display: block; font-size: 32px; color: var(--blue); line-height: 1.05; }
+  .numbers span { font-size: 15px; }
+
+  /* before / after */
+  .ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; margin-top: 10px; }
+  .ba .box { border: 2px solid var(--ink); border-radius: 4px; padding: 18px; background: #fff; }
+  .ba .box.after { border-color: var(--blue); background: var(--tint); }
+  .ba .arrow { display: flex; align-items: center; font-size: 36px; color: var(--blue); font-weight: 800; }
+  .ba h4 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+  .ba .price { font-size: 40px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .ba p { font-size: 16px; }
+
+  /* failure / click-to-reveal */
+  details.fail { margin-top: 26px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; }
+  details.fail summary { cursor: pointer; padding: 16px 20px; font-weight: 800; font-size: 18px; list-style: none; display: flex; justify-content: space-between; align-items: center; background: var(--yellow); }
+  details.fail summary::-webkit-details-marker { display: none; }
+  details.fail summary::after { content: "+"; font-size: 26px; line-height: 1; }
+  details.fail[open] summary::after { content: "–"; }
+  details.fail .body { padding: 22px 20px; }
+  details.fail .body p + p { margin-top: 12px; }
+
+  /* table */
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 16px; border: 2px solid var(--ink); }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #C7D6E2; vertical-align: top; }
+  thead th { background: var(--blue); color: #fff; font-size: 15px; }
+  thead th.win { background: var(--yellow); color: var(--ink); }
+  td.win { background: #FFF6CC; font-weight: 700; }
+  tbody th { font-weight: 700; white-space: nowrap; }
+  td.bad { color: #B00020; font-weight: 800; }
+  .note { font-size: 15px; margin-top: 10px; }
+
+  /* rules */
+  .rules { background: var(--blue); color: #fff; padding: 72px 0; }
+  .rules h2 { font-size: 34px; margin-bottom: 8px; }
+  .rules p.intro { max-width: 60ch; margin-bottom: 26px; }
+  .rules ol { list-style: none; counter-reset: r; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .rules li { counter-increment: r; background: var(--blue-dark); border-top: 6px solid var(--yellow); padding: 18px; border-radius: 4px; font-size: 16px; }
+  .rules li::before { content: counter(r); display: block; font-size: 30px; font-weight: 800; color: var(--yellow); margin-bottom: 6px; }
+
+  footer { background: var(--ink); color: #fff; padding: 26px 0; font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* lightbox */
+  #lb { position: fixed; inset: 0; background: rgba(0,32,56,.94); display: none; align-items: center; justify-content: center; z-index: 100; padding: 30px; cursor: zoom-out; }
+  #lb.open { display: flex; }
+  #lb img { max-width: 96vw; max-height: 92vh; background: #fff; border: 6px solid var(--yellow); border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    body { font-size: 17px; }
+    nav ul { display: none; }
+    .hero .wrap, .fig, .fig.rev, .fig.big, .pair, .trio, .decisions, .ba { grid-template-columns: 1fr; }
+    .fig.rev .media { order: 0; }
+    .hero h1 { font-size: 40px; }
+    .index-grid { grid-template-columns: 1fr 1fr; }
+    .numbers { grid-template-columns: 1fr 1fr; }
+    .numbers div:nth-child(2) { border-right: 0; }
+    .numbers div:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
+    .rules ol { grid-template-columns: 1fr; }
+    .ba .arrow { justify-content: center; transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Dylan Qiu · ME312</a>
+    <ul>
+      <li><a href="../">← Home</a></li>
+      <li><a href="#stand">Monitor Stand</a></li>
+      <li><a href="#brackets">Bracket Study</a></li>
+      <li><a href="#ring">Ring &amp; Mold</a></li>
+      <li><a href="#triangle">Triangle</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO: finished piece first ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="eyebrow">Manufacturing Portfolio · Fall 2026</div>
+      <h1>Things I designed to be made.</h1>
+      <p class="lede">Sheet metal, casting, CNC and injection molding: each part picked for the process, then checked with FEA and real quotes.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>projects</span></div>
+        <div class="stat"><b>4</b><span>processes</span></div>
+        <div class="stat"><b>2.9&nbsp;mm</b><span>max stand deflection</span></div>
+      </div>
+    </div>
+    <figure class="card">
+      <img src="images/stand-with-monitor.png" alt="Sheet metal monitor stand holding a monitor, CAD render">
+      <figcaption><strong>Featured:</strong> a monitor stand built mostly from bent aluminum sheet. Holds an 8&nbsp;kg screen 2.9&nbsp;mm from perfectly still. <a href="#stand">See how ↓</a></figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- ================= INDEX ================= -->
+<div class="wrap index">
+  <h2>The work, strongest first</h2>
+  <div class="index-grid">
+    <a class="tile" href="#stand">
+      <div class="thumb"><img src="images/stand-hero.png" alt=""></div>
+      <div class="meta"><div class="num">01 · Sheet metal + FEA</div><h3>Monitor Stand</h3><p>8&nbsp;kg screen, no wobble, and the quote that made me redesign it.</p></div>
+    </a>
+    <a class="tile" href="#brackets">
+      <div class="thumb"><img src="images/bracket-cast.png" alt=""></div>
+      <div class="meta"><div class="num">02 · Process trade study</div><h3>One Bracket, Three Ways</h3><p>Cast vs. sheet vs. CNC at 1,000 parts.</p></div>
+    </a>
+    <a class="tile" href="#ring">
+      <div class="thumb"><img src="images/mold-open-a.png" alt=""></div>
+      <div class="meta"><div class="num">03 · Injection molding</div><h3>Ring &amp; Two-Part Mold</h3><p>Where to put the parting line.</p></div>
+    </a>
+    <a class="tile" href="#triangle">
+      <div class="thumb"><img class="cover" src="images/triangle.jpg" alt=""></div>
+      <div class="meta"><div class="num">04 · Hand bending</div><h3>Bent Triangle</h3><p>Real part laid on its own drawing.</p></div>
+    </a>
+  </div>
+</div>
+
+<!-- ================= 01 MONITOR STAND ================= -->
+<section class="project" id="stand">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="p-num">01</div>
+      <div>
+        <h2>(Partially) Sheet Metal Monitor Stand</h2>
+        <div class="tags"><span class="tag">Sheet metal</span><span class="tag">Flat patterns</span><span class="tag">FEA</span><span class="tag">SendCutSend quoting</span></div>
+        <div class="role">My role: solo project. All CAD, load analysis, FEA, flat patterns and quotes by me.</div>
+      </div>
+    </div>
+
+    <p class="purpose"><b>The goal:</b> hold an 8&nbsp;kg monitor at eye level on a standard VESA 75/100 mount, without the screen visibly wobbling while you type.</p>
+
+    <div class="fig big">
+      <div class="media"><img src="images/stand-hero.png" alt="Monitor stand CAD without monitor"></div>
+      <div class="cap">
+        <p><strong>Four parts, three processes.</strong> A square aluminum column, a solid rod arm, two bent sheet-metal brackets, and an injection-molded base.</p>
+        <p>Only the two brackets at the screen end are sheet metal, which is why it's "partially" sheet metal. Those two brackets ended up driving both the stiffness and the cost.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Where the load goes, and the choices it forced</h3>
+    <div class="fig rev">
+      <div class="media"><img src="images/stand-load-paths.png" alt="Load path diagram for the monitor stand"></div>
+      <div class="cap">
+        <p>An 80&nbsp;N screen load hangs off the end of the arm. Every part between the screen and the desk has to carry that load plus the bending moment it creates.</p>
+        <p>The rod is loaded in <strong>shear and bending</strong> where it leaves the column. That's the spot that decided the three choices below.</p>
+      </div>
+    </div>
+    <div class="decisions">
+      <div class="decision"><h4>Solid rod, not tube</h4><p>The arm sees shear right at the column face. A solid cylinder gave margin there for very little extra cost.</p></div>
+      <div class="decision"><h4>Welded at the column</h4><p>A bolted joint at the highest-moment point would loosen and let the screen wobble. A weld keeps it rigid.</p></div>
+      <div class="decision"><h4>Wide molded base</h4><p>The screen sits far forward of the column, so the base has to be wide enough that the tipping point stays outside the load.</p></div>
+    </div>
+
+    <h3 class="sub">What FEA showed that the CAD doesn't</h3>
+    <div class="pair">
+      <figure>
+        <div class="media">
+          <img src="images/stand-fea-displacement.png" alt="FEA displacement plot of monitor stand">
+          <span class="pin" style="left:68%; top:44%">1</span>
+          <span class="pin" style="left:34%; top:68%">2</span>
+        </div>
+        <figcaption><span class="k">1</span>The VESA plate moves <strong>2.93&nbsp;mm</strong>, the most of any part. <span class="k">2</span>The column barely moves at all, so almost all of the deflection comes from the arm and brackets, not the column.</figcaption>
+      </figure>
+      <figure>
+        <div class="media">
+          <img src="images/stand-fea-stress.png" alt="FEA von Mises stress plot of monitor stand">
+          <span class="pin" style="left:59%; top:40%">3</span>
+          <span class="pin" style="left:38%; top:31%">4</span>
+        </div>
+        <figcaption><span class="k">3</span>The web of the bent pivot bracket glows red (&gt;167&nbsp;MPa). It's the weak link. <span class="k">4</span>The rod–column weld is the second hot spot, as the load-path sketch predicted.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Setup: base fixed, 80&nbsp;N on the VESA plate, deformation shown 5× exaggerated. The 854&nbsp;MPa peak sits on a sharp corner, so it's a stress concentration, not a number I'd design to.</p>
+
+    <h3 class="sub">Flat patterns</h3>
+    <div class="fig">
+      <div class="media"><img src="images/vesa-plate-flat.png" alt="VESA mounting plate flat pattern"></div>
+      <div class="cap">
+        <p><strong>VESA plate.</strong> Both the 75&nbsp;mm and 100&nbsp;mm hole squares are cut into one blank, so it fits either monitor. The raised center boss is <strong>formed</strong>, not bent (dashed circles).</p>
+        <p>The center hole couldn't be made in the sheet-metal process, so it's a secondary operation. That turned out to be the expensive part.</p>
+      </div>
+    </div>
+    <div class="trio">
+      <figure><div class="media"><img src="images/vesa-plate-3d.png" alt="Formed VESA plate"></div><figcaption>Formed VESA plate. The boss pushes the bolt heads clear of the monitor's back.</figcaption></figure>
+      <figure><div class="media"><img src="images/pivot-bracket-3d.png" alt="Bent pivot bracket"></div><figcaption>Pivot bracket: two 90° bends make a U that clamps the plate pivot.</figcaption></figure>
+      <figure><div class="media"><img src="images/pivot-bracket-flat.png" alt="Pivot bracket flat pattern"></div><figcaption>Its flat pattern is a single strip with three holes. Cheap to laser-cut and brake-bend.</figcaption></figure>
+    </div>
+
+    <h3 class="sub">Revision: the quote that changed the design</h3>
+    <div class="ba">
+      <div class="box">
+        <h4>VESA plate, as designed</h4>
+        <div class="price">$373.81</div>
+        <p>for one, from SendCutSend, as <strong>CNC-machined</strong> 6061-T6. Still $59.27 each at 1,000. Their sheet process can't make the formed boss.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box after">
+        <h4>Target: bend-only, like the pivot bracket</h4>
+        <div class="price">$22.68</div>
+        <p>for the pivot bracket (laser cut + bent), and <strong>$5.30</strong> each at 1,000. Next step: redesign the boss to fit SendCutSend's <strong>dimple-forming tool</strong> so the plate is quoted as sheet metal too.</p>
+      </div>
+    </div>
+    <div class="pair" style="margin-top:22px">
+      <figure><div class="media"><img src="images/quote-vesa-plate.png" alt="SendCutSend quote for VESA plate"></div><figcaption>Look at the process step at the top: "CNC Machining." The formed boss forced the whole plate into the expensive route.</figcaption></figure>
+      <figure><div class="media"><img src="images/quote-pivot-bracket.png" alt="SendCutSend quote for pivot bracket"></div><figcaption>Same vendor, bend-only part: about 16× cheaper per piece.</figcaption></figure>
+    </div>
+
+    <details class="fail">
+      <summary>What went wrong / what I'd redo</summary>
+      <div class="body">
+        <p><strong>The FEA was run in steel, but the parts are specified in aluminum.</strong> Aluminum is about ⅓ as stiff (69 vs 200&nbsp;GPa). For the same geometry the 2.93&nbsp;mm would grow to roughly <strong>8–9&nbsp;mm</strong>, which is visible wobble and misses the goal.</p>
+        <p><strong>Fix:</strong> re-run the study in 6061, then stiffen the pivot bracket web (the red zone in <span class="k">3</span>) with a flange or a thicker gauge before touching anything else, since the column is already over-built.</p>
+        <p><strong>The load changed too.</strong> My first load-path sketch said "F = 8 kg." Writing it as 80&nbsp;N for the FEA made me get the units right.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 02 BRACKETS ================= -->
+<section class="project alt" id="brackets">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="p-num">02</div>
+      <div>
+        <h2>One Bracket, Three Processes</h2>
+        <div class="tags"><span class="tag">Casting</span><span class="tag">Sheet metal</span><span class="tag">CNC milling</span><span class="tag">Cost modeling</span></div>
+        <div class="role">My role: solo analysis. FEA, mass, time and cost estimates by me.</div>
+      </div>
+    </div>
+
+    <p class="purpose"><b>The question:</b> for an L-bracket loaded with 1,000&nbsp;N, which process makes the most sense at 1,000 parts: casting, sheet metal, or CNC?</p>
+
+    <div class="trio">
+      <figure>
+        <div class="media"><img src="images/bracket-cast.png" alt="Cast bracket FEA"></div>
+        <figcaption><strong>Cast</strong> (Misumi HBLFSN8). The side gussets keep it at <strong>0.045&nbsp;mm</strong> deflection, the stiffest by far.</figcaption>
+      </figure>
+      <figure>
+        <div class="media"><img src="images/bracket-sheet.png" alt="Sheet metal bracket FEA"></div>
+        <figcaption><strong>Sheet metal</strong> (Misumi SXAC50). The leg curls <strong>21.7&nbsp;mm</strong>. With no gusset, all the load goes through one thin bend.</figcaption>
+      </figure>
+      <figure>
+        <div class="media"><img src="images/bracket-cnc.png" alt="CNC bracket FEA"></div>
+        <figcaption><strong>CNC</strong> (H-11991). Stiff (0.21&nbsp;mm), but <strong>324&nbsp;g of chips</strong> for a 37&nbsp;g part.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">The numbers</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>Casting</th><th class="win">Sheet metal ✓</th><th>CNC milled</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Part mass</th><td>57.7 g</td><td class="win">19.0 g</td><td>37.2 g</td></tr>
+          <tr><th>Waste mass</th><td>47 g</td><td class="win">4.95 g</td><td>324.2 g</td></tr>
+          <tr><th>Bending stiffness</th><td>22,010 N/mm</td><td class="win">46 N/mm</td><td>4,864 N/mm</td></tr>
+          <tr><th>Torsional stiffness</th><td>125 Nm/rad</td><td class="win">34 Nm/rad</td><td>88 Nm/rad</td></tr>
+          <tr><th>Yield utilization</th><td>42%</td><td class="win bad">880%</td><td>60%</td></tr>
+          <tr><th>Time for 1,000</th><td>36 h</td><td class="win">8 h</td><td>75 h</td></tr>
+          <tr><th>Cost / part</th><td>$1.37</td><td class="win">$1.67</td><td>$14.00</td></tr>
+          <tr><th>NRE / tooling</th><td>$2,000</td><td class="win">$400</td><td>$1,600</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Yield utilization = peak stress ÷ 275&nbsp;MPa yield at 1,000&nbsp;N. Stiffness = 1,000&nbsp;N ÷ FEA deflection.</p>
+
+    <div class="fig" style="margin-top:30px">
+      <div class="cap" style="grid-column: 1 / -1">
+        <p style="font-size:20px"><strong>Verdict:</strong> at around 1,000 parts, pick <strong>sheet metal</strong> when you don't need maximum stiffness. Total cost for 1,000 ($400 + $1,670 = $2,070) is close to casting ($3,370 with tooling), it's 4× faster, and it wastes almost nothing. CNC only makes sense for a handful of parts.</p>
+      </div>
+    </div>
+
+    <details class="fail">
+      <summary>The catch: the winning bracket fails the load test</summary>
+      <div class="body">
+        <p>At the full 1,000&nbsp;N the sheet-metal bracket reaches <strong>2,430&nbsp;MPa, 8.8× its yield strength</strong>. It would bend permanently. Scaling linearly, it only stays elastic below about <strong>110&nbsp;N</strong>.</p>
+        <p>So the honest recommendation is conditional: sheet metal wins on cost and speed <em>only if</em> the real load is light, or if I add a gusset or flange across the bend. That's the same lesson as the pivot bracket in Project 01.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 03 RING + MOLD ================= -->
+<section class="project" id="ring">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="p-num">03</div>
+      <div>
+        <h2>Ring &amp; Two-Part Injection Mold</h2>
+        <div class="tags"><span class="tag">Injection molding</span><span class="tag">Parting line</span><span class="tag">Mold design</span></div>
+        <div class="role">My role: solo project. Part and mold CAD by me.</div>
+      </div>
+    </div>
+
+    <p class="purpose"><b>The goal:</b> design a two-piece mold that can produce a ring with a side clip in one shot and open without trapping the part.</p>
+
+    <div class="fig big">
+      <div class="media"><img src="images/mold-open-a.png" alt="Open injection mold with ring part exploded"></div>
+      <div class="cap">
+        <p><strong>The mold, opened.</strong> Gray cavity on top, blue core below, the molded ring floating between them.</p>
+        <p>Notice the <strong>angled ramp</strong> on the core. The clip sticks out of the ring at a slant, so the mold face slants with it. That way both halves can pull straight apart.</p>
+      </div>
+    </div>
+
+    <div class="fig rev">
+      <div class="media">
+        <img src="images/mold-section.png" alt="Section view of closed mold">
+        <span class="pin" style="left:36%; top:52%">1</span>
+        <span class="pin" style="left:74%; top:54%">2</span>
+      </div>
+      <div class="cap">
+        <p><strong>Decision: a stepped parting line, not a flat one.</strong></p>
+        <p><span class="k">1</span>The split between halves rises along the clip's angle, so the clip sits on the line and has no undercut.</p>
+        <p><span class="k">2</span>Across the ring the split runs through the middle of the cross-section, so each half forms one side of the ring's profile.</p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <figure><div class="media"><img src="images/mold-open-b.png" alt="Mold opened, alternate view"></div><figcaption>From below, the cavity half holds the clip slots and the ring's top face. The part edge (orange outline) is exactly where the halves meet.</figcaption></figure>
+      <figure>
+        <div class="media">
+          <img src="images/ring-cad.jpg" alt="Ring CAD with feed cone">
+          <span class="pin" style="left:86%; top:66%">3</span>
+          <span class="pin" style="left:9%; top:30%">4</span>
+        </div>
+        <figcaption><span class="k">3</span>A later version of the ring with the <strong>sprue cone</strong> modeled on. It's widest where material enters and narrows down to the part. <span class="k">4</span>The notched disc on the far side carries the clip features.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Video</h3>
+    <div class="fig">
+      <div class="media"><video src="images/movie.mp4" controls muted playsinline preload="metadata"></video></div>
+      <div class="cap">
+        <!-- TODO: replace with one sentence telling the viewer what to notice in the video -->
+        <p><strong>Watch it move.</strong> The video shows the part in 3D, which is easier to follow than the still views above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 TRIANGLE ================= -->
+<section class="project alt" id="triangle">
+  <div class="wrap">
+    <div class="p-head">
+      <div class="p-num">04</div>
+      <div>
+        <h2>Bent Sheet-Metal Triangle</h2>
+        <div class="tags"><span class="tag">Hand bending</span><span class="tag">Drawing to part</span></div>
+        <div class="role">My role: drew it in CAD, then cut and bent it myself.</div>
+      </div>
+    </div>
+
+    <p class="purpose"><b>The goal:</b> bend one flat strip into a closed triangle with 75°, 55° and 50° corners that matches its 1:1 drawing.</p>
+
+    <div class="fig big">
+      <div class="media">
+        <img src="images/triangle.jpg" alt="Bent sheet metal triangle sitting on its 1:1 drawing">
+        <span class="pin" style="left:45%; top:61%">1</span>
+        <span class="pin" style="left:74%; top:53%">2</span>
+        <span class="pin" style="left:46%; top:17%">3</span>
+      </div>
+      <div class="cap">
+        <p>The part sits directly on its own 1:1 drawing, which makes it a free inspection gauge. Any gap between the metal and the printed lines is error.</p>
+        <p><span class="k">1</span>The strip's two ends meet in a <strong>seam along the bottom edge</strong>, held with tape. The joint is the weakest and least accurate spot.</p>
+        <p><span class="k">2</span>Toward the 50° corner the right side runs <strong>slightly outside</strong> the drawn line, likely springback opening the bend.</p>
+        <p><span class="k">3</span>The 75° apex lines up closely. Sharp, consistent bends are easier to hit than the last bend that has to close the shape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section class="rules">
+  <div class="wrap">
+    <h2>The five rules I built this against</h2>
+    <p class="intro">Taken from the MIT yo-yo portfolios and the course rules, written so I could check each page against them.</p>
+    <ol>
+      <li>Every project opens with one sentence saying what the part has to do, written for someone who never saw the assignment.</li>
+      <li>The most important image on each page is the biggest, and every caption says what to notice, not what the object is.</li>
+      <li>If a caption mentions a detail, a numbered marker points at it on the image.</li>
+      <li>Every project shows at least one decision with its reason, and one thing that went wrong.</li>
+      <li>Numbers beat adjectives: deflection in mm, cost in dollars, before and after.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Dylan Qiu · ME312 Manufacturing · The Cooper Union · Fall 2026</span>
+    <span>Click any image to enlarge</span>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<script>
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.media img, .hero .card img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>
